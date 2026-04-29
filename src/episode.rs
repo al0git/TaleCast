@@ -219,7 +219,7 @@ impl Episode {
                 });
 
                 let max_episodes_exceeded = max_episodes.map_or(false, |max_episodes| {
-                    (episode_qty - max_episodes as usize) > self.index
+                    (episode_qty as i64 - max_episodes as usize) > self.index as i64
                 });
 
                 let episode_too_old =
