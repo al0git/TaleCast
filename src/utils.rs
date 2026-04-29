@@ -15,17 +15,6 @@ use std::time;
 
 pub type Unix = std::time::Duration;
 
-#[allow(dead_code)]
-pub fn log<S: AsRef<str>>(message: S) {
-    let log_file_path = default_download_path().join("logfile");
-    let mut file = std::fs::OpenOptions::new()
-        .create(true)
-        .append(true)
-        .open(log_file_path)
-        .unwrap();
-    writeln!(file, "{}", message.as_ref()).unwrap();
-}
-
 pub fn config_dir() -> PathBuf {
     let path = match std::env::var("XDG_CONFIG_HOME") {
         Ok(path) => PathBuf::from(path),
@@ -56,14 +45,6 @@ pub fn cache_dir() -> PathBuf {
 pub fn current_unix() -> Unix {
     let secs = chrono::Utc::now().timestamp() as u64;
     Unix::from_secs(secs)
-}
-
-pub fn default_download_path() -> PathBuf {
-    let path = dirs::home_dir()
-        .expect("unable to load home directory. Try hardcoding the download path in settings.")
-        .join(crate::APPNAME);
-    utils::create_dir(&path);
-    path
 }
 
 pub fn truncate_string(s: &str, max_width: usize, append_dots: bool) -> String {

@@ -126,7 +126,6 @@ impl<'a> EvalData<'a> {
 /// Must be computed for every episode because config might contain patterns unique to episode.
 #[derive(Debug, Clone, Default)]
 pub struct Config {
-    pub url: String,
     pub name_pattern: String,
     pub id_pattern: String,
     pub download_path: PathBuf,
@@ -209,7 +208,6 @@ impl Config {
             .map(|str| FullPattern::direct_eval_dir(str.as_ref(), data));
 
         Config {
-            url: podcast_config.url.clone(),
             name_pattern,
             id_pattern,
             download_path,

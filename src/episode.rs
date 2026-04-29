@@ -61,7 +61,6 @@ impl RawEpisode {
 pub struct Attributes {
     pub title: String,
     pub url: String,
-    pub mime: Option<String>,
     pub guid: String,
     pub published: time::Duration,
     pub raw: RawEpisode,
@@ -77,11 +76,6 @@ impl Attributes {
             .ok_or_else(|| "url not found".to_string())?
             .to_string();
         let url = utils::trim_quotes(&url);
-
-        let mime = enclosure
-            .get("@type")
-            .and_then(|x| Some(x.as_str()?.to_string()));
-
         let published = raw.get_str("pubDate")?;
         let published = utils::date_str_to_unix(published)?;
         let guid = raw.get_string("guid")?;
@@ -89,7 +83,6 @@ impl Attributes {
         Ok(Self {
             title,
             url,
-            mime,
             guid,
             published,
             raw,
@@ -98,10 +91,6 @@ impl Attributes {
 
     pub fn published(&self) -> time::Duration {
         self.published
-    }
-
-    pub fn _mime(&self) -> Option<&str> {
-        self.mime.as_deref()
     }
 
     pub fn title(&self) -> &str {
